@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muca | Bio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -2;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .bio-card {
+            background-color: rgba(10, 10, 10, 0.9);
+            border-radius: 20px;
+            padding: 40px 30px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+            animation: borderGlow 4s infinite alternate;
+        }
+
+        @keyframes borderGlow {
+            0% {
+                box-shadow: 0 0 5px rgba(255, 255, 255, 0.3), 0 0 10px rgba(255, 255, 255, 0.2);
+            }
+            100% {
+                box-shadow: 0 0 15px rgba(255, 255, 255, 0.5), 0 0 30px rgba(255, 255, 255, 0.3);
+            }
+        }
+
+        .view-counter {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .view-circle {
+            width: 30px;
+            height: 30px;
+            background-color: #111;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #fff;
+        }
+
+        .view-eye {
+            width: 12px;
+            height: 12px;
+            background-color: #fff;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .view-pupil {
+            width: 6px;
+            height: 6px;
+            background-color: #000;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .view-count {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            min-width: 45px;
+            text-align: center;
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 3px solid #fff;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #222 0%, #444 100%);
+        }
+
+        .profile-pic::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+            animation: shine 3s infinite linear;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .name {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .age {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #ccc;
+        }
+
+        .description {
+            font-size: 16px;
+            margin-bottom: 25px;
+            color: #aaa;
+            line-height: 1.5;
+        }
+        .links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .link-btn {
+            background-color: transparent;
+            color: #fff;
+            border: 1px solid #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(0);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .link-btn:hover::before {
+            transform: scale(1);
+        }
+
+        .link-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .link-btn i {
+            font-size: 22px;
+            z-index: 1;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .bio-card {
+                padding: 35px 20px 25px;
+            }
+            
+            .name {
+                font-size: 24px;
+            }
+            
+            .profile-pic {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .links {
+                gap: 10px;
+            }
+            
+            .link-btn {
+                width: 45px;
+                height: 45px;
+            }
+        }
+/* Remove bordas azuis de foco em todos os elementos */
+*:focus {
+    outline: none !important;
+}
+
+/* Remove bordas azuis específicas de links e botões */
+a:focus, 
+button:focus, 
+.link-btn:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Opcional: mantém uma indicação visual sutil de foco */
+.link-btn:focus {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3) !important;
+}
+
+/* ==================== */
+/* REMOVE TODAS AS BORDAS AZUIS */
+/* ==================== */
+*:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+a:focus, 
+button:focus, 
+.link-btn:focus,
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none !important;
+    box-shadow: none !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Remove outline específico do Firefox */
+button::-moz-focus-inner {
+    border: 0 !important;
+}
+
+/* Remove outline em elementos clicáveis */
+[tabindex]:focus-visible {
+    outline: none !important;
+}
+
+/* Remove focus visível moderno */
+:focus-visible {
+    outline: none !important;
+}
+
+/* Para inputs mantém apenas uma borda sutil */
+input:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 2px rgba(138, 43, 226, 0.2) !important;
+}
+
+    </style>
+</head>
+<body>
+    <div class="grid-background"></div>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <div class="bio-card">
+            <div class="view-counter">
+                <div class="view-circle">
+                    <div class="view-eye">
+                        <div class="view-pupil"></div>
+                    </div>
+                </div>
+                <div class="view-count" id="viewCount">1.4k</div>
+            </div>
+            
+            <div class="profile-pic">
+                <img src="https://i.imgur.com/1ZQBwEf.jpeg" alt="Muca" class="profile-image">
+            </div>
+            
+            <h1 class="name">mucazk</h1>
+            <p class="age">fearless peace’</p>
+            <p class="description">Sempre devagar, mas nunca para trás...</p>
+            
+            <div class="links">
+                <a href="https://discord.com/users/528318122734911540" class="link-btn discord-btn">
+                    <i class="fab fa-discord"></i>
+                </a>
+                <a href="https://www.instagram.com/mucazxl?igsh=MWliZ2VwYXFndXVrNQ%3D%3D&utm_source=qr" class="link-btn instagram-btn">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.tiktok.com/@muc4zx?_r=1&_t=ZS-91ldJxZsNLs" class="link-btn">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Criar partículas de fundo
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 40;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Tamanho aleatório entre 2px e 6px
+                const size = Math.random() * 4 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Posição inicial aleatória
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Duração da animação aleatória
+                const duration = Math.random() * 10 + 15;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // Atraso aleatório
+                const delay = Math.random() * 5;
+                particle.style.animationDelay = `${delay}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Simular contador de visualizações realista
+        function updateViewCount() {
+            const viewCountElement = document.getElementById('viewCount');
+            
+            // Valores realistas que fazem sentido
+            const realisticValues = ['1.2k', '1.3k', '1.4k', '1.5k', '1.6k'];
+            let currentIndex = 2; // Começa em 1.4k
+            
+            // Atualizar o contador a cada 5-8 segundos
+            setInterval(() => {
+                // Movimento suave entre valores próximos
+                const nextIndex = Math.min(Math.max(
+                    currentIndex + (Math.random() > 0.5 ? 1 : -1),
+                    0
+                ), realisticValues.length - 1);
+                
+                currentIndex = nextIndex;
+                viewCountElement.textContent = realisticValues[currentIndex];
+                
+                // Animação sutil
+                viewCountElement.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    viewCountElement.style.transform = 'scale(1)';
+                }, 200);
+                
+            }, 5000 + Math.random() * 3000); // Intervalo entre 5-8 segundos
+        }
+
+        // Inicializar tudo quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            updateViewCount();
+            setupButtons();
+        });
+    </script>
+</body>
+</html>
